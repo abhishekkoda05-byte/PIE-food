@@ -1,0 +1,258 @@
+body:has(.provider-terms) #root {
+  box-sizing: border-box;
+  width: min(100%, 780px);
+  margin: clamp(1rem, 3vw, 2.5rem) auto;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  background: #ffffff;
+  border: 1px solid var(--pie-border);
+  border-radius: 24px;
+  box-shadow: 0 16px 44px rgba(23, 43, 77, 0.1);
+}
+
+body:has(.provider-terms) #root *,
+body:has(.provider-terms) #root *::before,
+body:has(.provider-terms) #root *::after {
+  box-sizing: border-box;
+}
+
+.provider-back-button,
+.provider-details-button,
+.provider-request-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease,
+    box-shadow 160ms ease, transform 160ms ease;
+}
+
+.provider-back-button::before {
+  content: "←";
+  margin-right: 0.4rem;
+  color: var(--pie-orange);
+}
+
+.provider-back-button {
+  background: #ffffff;
+  border: 1px solid var(--pie-border);
+  color: var(--pie-navy);
+}
+
+.provider-details-button {
+  background: #ffffff;
+  border: 1px solid rgba(232, 139, 54, 0.55);
+  color: var(--pie-navy);
+}
+
+.provider-back-button:hover:not(:disabled),
+.provider-details-button:hover:not(:disabled) {
+  background: var(--pie-cream);
+  border-color: var(--pie-navy);
+  transform: translateY(-1px);
+}
+
+.provider-terms {
+  grid-column: 1 / -1;
+  padding: clamp(1.1rem, 2.5vw, 1.5rem);
+  background: var(--pie-cream);
+  border: 1px solid var(--pie-border);
+  border-radius: 16px;
+}
+
+.provider-terms::before {
+  content: "Become a PIE Provider";
+  display: block;
+  margin-bottom: 1rem;
+  color: var(--pie-navy);
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.provider-terms-title {
+  margin: 0 0 0.75rem;
+  color: var(--pie-navy);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.provider-terms-title::before {
+  content: "Request permission to share your homemade food on PIE.";
+  display: block;
+  margin-bottom: 0.75rem;
+  color: var(--pie-muted);
+  font-size: 0.94rem;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.provider-terms-text {
+  margin: 0;
+  color: var(--pie-slate);
+  font-size: 0.94rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.provider-terms-text + .provider-terms-text {
+  margin-top: 0.75rem;
+}
+
+.provider-terms-text strong {
+  padding: 0 0.2rem;
+  background: rgba(232, 139, 54, 0.14);
+  border-radius: 4px;
+  color: var(--pie-navy);
+  font-weight: 800;
+}
+
+.provider-agreement {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.9rem 1rem;
+  background: #fffaf3;
+  border: 1px solid rgba(232, 139, 54, 0.35);
+  border-radius: 12px;
+  color: var(--pie-slate);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.provider-checkbox {
+  appearance: none;
+  flex: 0 0 auto;
+  display: grid;
+  place-content: center;
+  width: 20px;
+  height: 20px;
+  margin: 0.05rem 0 0;
+  background: #ffffff;
+  border: 2px solid var(--pie-navy);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.provider-checkbox::after {
+  content: "";
+  width: 10px;
+  height: 6px;
+  border-bottom: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  transform: rotate(-45deg) scale(0);
+  transition: transform 120ms ease;
+}
+
+.provider-checkbox:checked {
+  background: var(--pie-navy);
+  border-color: var(--pie-navy);
+}
+
+.provider-checkbox:checked::after {
+  transform: rotate(-45deg) scale(1);
+}
+
+.provider-checkbox:focus-visible {
+  outline: 3px solid rgba(232, 139, 54, 0.4);
+  outline-offset: 2px;
+}
+
+.provider-request-button {
+  grid-column: 1 / -1;
+  justify-self: start;
+  min-width: 200px;
+  min-height: 50px;
+  padding: 0.8rem 1.4rem;
+  background: var(--pie-navy);
+  border: 1px solid var(--pie-navy);
+  color: #ffffff;
+}
+
+.provider-request-button:hover:not(:disabled) {
+  background: var(--pie-slate);
+  border-color: var(--pie-slate);
+  box-shadow: 0 8px 18px rgba(23, 43, 77, 0.2);
+  transform: translateY(-1px);
+}
+
+.provider-request-button:disabled {
+  background: #a8b1bd;
+  border-color: #a8b1bd;
+  color: #ffffff;
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+.provider-back-button:focus-visible,
+.provider-details-button:focus-visible,
+.provider-request-button:focus-visible {
+  outline: 3px solid rgba(232, 139, 54, 0.4);
+  outline-offset: 2px;
+}
+
+.provider-message {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0.85rem 1rem;
+  background: #fff7ee;
+  border: 1px solid #f3d9bc;
+  border-left: 3px solid var(--pie-orange);
+  border-radius: 10px;
+  color: #6b4a28;
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  body:has(.provider-terms) #root {
+    width: min(100%, 680px);
+    margin: 1.25rem auto;
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  body:has(.provider-terms) #root {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+    margin: 0.75rem auto;
+    padding: 1rem;
+    border-radius: 16px;
+  }
+
+  .provider-back-button,
+  .provider-details-button,
+  .provider-request-button {
+    width: 100%;
+  }
+
+  .provider-terms {
+    padding: 1rem;
+  }
+
+  .provider-terms-text {
+    font-size: 0.9rem;
+  }
+
+  .provider-agreement {
+    padding: 0.85rem;
+  }
+}

@@ -1,8 +1,11 @@
 import { useState, useEffect } from "react";
+import { useNavigate} from "react-router-dom"
 import noOrders from "../assets/no_orders.png"
+import "../assets/css/Outgoing.css"
 const API = "http://localhost:3000/api";
 
 function  Outgoing(){
+    const navigate = useNavigate();
     const [ orders, setorders ] = useState([]);
     const [ loading, setloading ] = useState(false);
     const [ message, setmessage ] = useState("");
@@ -33,29 +36,30 @@ function  Outgoing(){
         Harshini();
     }, [])
     return (
-        <div>
-            {loading && <p>loading orders...</p>}
-            {message && <p>{message}</p>}
+        <div className="outgoing-page">
+            <button className="outgoing-back-button" onClick={() => navigate(-1)}>Back</button>
+            {loading && <p className="outgoing-loading">loading orders...</p>}
+            {message && <p className="outgoing-message">{message}</p>}
             {orders.length === 0 && !loading && (
-                <div> 
-                   <img src={noOrders} alt="no orders" width="120"/>
-                    <h3>No orders yet</h3>
-                    <p> your ordered food will appear here.</p>
+                <div className="outgoing-empty-state"> 
+                   <img className="outgoing-empty-image" src={noOrders} alt="no orders" width="120"/>
+                    <h3 className="outgoing-empty-title">No orders yet</h3>
+                    <p className="outgoing-empty-text"> your ordered food will appear here.</p>
                 </div>
             )};
             {orders.map((item) => (
-                <div key={item._id}> 
-                    <img src={item.food.images[0].imageUrl} alt={item.food.title} width="120"/>
-                    <p>{item.food.title}</p>
-                    <p>{item.provider.name}</p>
-                    <p>{item.provider.email}</p>
+                <div className="outgoing-order-card" key={item._id}> 
+                    <img className="outgoing-food-image" src={item.food.images[0].imageUrl} alt={item.food.title} width="120"/>
+                    <p className="outgoing-food-title">{item.food.title}</p>
+                    <p className="outgoing-provider-name">{item.provider.name}</p>
+                    <p className="outgoing-provider-email">{item.provider.email}</p>
 
-                     <p>Quantity: {item.quantity}</p>
-                    <p>Total Price: ₹{item.totalPrice}</p>
-                    <p>Delivery Type: {item.deliveryType}</p>
-                    <p>Status: {item.status}</p>
+                     <p className="outgoing-detail outgoing-quantity">Quantity: {item.quantity}</p>
+                    <p className="outgoing-detail outgoing-total">Total Price: ₹{item.totalPrice}</p>
+                    <p className="outgoing-detail outgoing-delivery-type">Delivery Type: {item.deliveryType}</p>
+                    <p className={`outgoing-order-status outgoing-status-${item.status}`}>Status: {item.status}</p>
                  {item.deliveryType === "delivery" && (
-                    <p>Address: {item.deliveryAddress}</p>
+                    <p className="outgoing-detail outgoing-address">Address: {item.deliveryAddress}</p>
                 )}
                 </div>
             ))}

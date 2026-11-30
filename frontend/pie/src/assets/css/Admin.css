@@ -1,0 +1,366 @@
+body:has(.admin-page) #root {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: clamp(1rem, 3vw, 2.5rem);
+}
+
+body:has(.admin-page) #root *,
+body:has(.admin-page) #root *::before,
+body:has(.admin-page) #root *::after {
+  box-sizing: border-box;
+}
+
+.admin-page {
+  width: min(100%, 1100px);
+  margin: 0 auto;
+}
+
+.admin-login-shell {
+  width: min(100%, 480px);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  background: #ffffff;
+  border: 1px solid var(--pie-border);
+  border-radius: 22px;
+  box-shadow: 0 16px 44px rgba(23, 43, 77, 0.1);
+}
+
+.admin-login-title {
+  margin: 0 0 1.5rem;
+  color: var(--pie-navy);
+  font-size: clamp(1.8rem, 3vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.admin-login-title::after {
+  content: "Sign in with your administrator credentials to review PIE provider requests.";
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--pie-muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+.admin-login-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.admin-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0.75rem 0.9rem;
+  background: var(--pie-cream);
+  border: 1px solid var(--pie-border);
+  border-radius: 10px;
+  color: var(--pie-slate);
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  transition: background-color 160ms ease, border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.admin-input::placeholder {
+  color: #7b8795;
+}
+
+.admin-input:hover {
+  border-color: rgba(23, 43, 77, 0.35);
+}
+
+.admin-input:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--pie-orange);
+  box-shadow: 0 0 0 3px rgba(232, 139, 54, 0.18);
+}
+
+.admin-login-button,
+.admin-logout-button,
+.admin-action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.7rem 1.1rem;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.93rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease,
+    box-shadow 160ms ease, transform 160ms ease;
+}
+
+.admin-login-button {
+  width: 100%;
+  background: var(--pie-navy);
+  border: 1px solid var(--pie-navy);
+  color: #ffffff;
+}
+
+.admin-login-button:hover:not(:disabled) {
+  background: var(--pie-slate);
+  border-color: var(--pie-slate);
+  box-shadow: 0 8px 18px rgba(23, 43, 77, 0.2);
+  transform: translateY(-1px);
+}
+
+.admin-login-button:disabled,
+.admin-action-button:disabled {
+  opacity: 0.68;
+  cursor: wait;
+}
+
+.admin-message {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  background: #fff7ee;
+  border: 1px solid #f3d9bc;
+  border-left: 3px solid var(--pie-orange);
+  border-radius: 10px;
+  color: #6b4a28;
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.admin-dashboard {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 1rem;
+}
+
+.admin-dashboard::before {
+  content: "Admin Panel";
+  flex: 1 1 100%;
+  color: var(--pie-navy);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.admin-dashboard::after {
+  content: "Review and manage provider applications.";
+  flex: 1 1 100%;
+  margin-top: -0.55rem;
+  color: var(--pie-muted);
+  font-size: 0.96rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.admin-greeting {
+  flex: 1 1 100%;
+  width: fit-content;
+  margin: 0;
+  padding: 0.4rem 0.8rem;
+  background: #fff7ee;
+  border: 1px solid #f3d9bc;
+  border-radius: 999px;
+  color: #9a5b1e;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.admin-requests-title {
+  flex: 1 1 100%;
+  margin: 0;
+  color: var(--pie-navy);
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.admin-loading {
+  flex: 1 1 100%;
+  margin: 0;
+  padding: 0.85rem 1rem;
+  background: #ffffff;
+  border: 1px solid var(--pie-border);
+  border-radius: 10px;
+  color: var(--pie-slate);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.admin-loading::after {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-left: 0.55rem;
+  border: 2px solid var(--pie-border);
+  border-top-color: var(--pie-orange);
+  border-radius: 50%;
+  vertical-align: middle;
+  animation: admin-spin 800ms linear infinite;
+}
+
+.admin-request-card {
+  flex: 1 1 320px;
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  min-width: 0;
+  padding: 1rem;
+  background: #ffffff;
+  border: 1px solid var(--pie-border);
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(23, 43, 77, 0.08);
+}
+
+.admin-request-name {
+  order: -5;
+  margin: 0.15rem 0 0;
+  color: var(--pie-navy);
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.admin-request-email {
+  order: -4;
+}
+
+.admin-request-phone {
+  order: -3;
+}
+
+.admin-request-location {
+  order: -2;
+}
+
+.admin-request-bio {
+  order: -1;
+}
+
+.admin-request-detail {
+  margin: 0;
+  color: var(--pie-slate);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.admin-request-email,
+.admin-request-phone,
+.admin-request-location {
+  color: var(--pie-muted);
+}
+
+.admin-request-bio {
+  padding: 0.75rem 0.85rem;
+  background: var(--pie-cream);
+  border-radius: 10px;
+  color: var(--pie-slate);
+}
+
+.admin-action-button {
+  width: 100%;
+}
+
+.admin-accept-button {
+  background: #2f8f57;
+  border: 1px solid #2f8f57;
+  color: #ffffff;
+}
+
+.admin-accept-button:hover:not(:disabled) {
+  background: #247048;
+  border-color: #247048;
+  transform: translateY(-1px);
+}
+
+.admin-reject-button {
+  background: #ffffff;
+  border: 1px solid rgba(196, 83, 60, 0.6);
+  color: #8a3f28;
+}
+
+.admin-reject-button:hover:not(:disabled) {
+  background: #fff0ee;
+  border-color: #c4533c;
+  transform: translateY(-1px);
+}
+
+.admin-logout-button {
+  flex: 1 1 100%;
+  width: fit-content;
+  background: #ffffff;
+  border: 1px solid var(--pie-border);
+  color: var(--pie-navy);
+}
+
+.admin-logout-button:hover:not(:disabled) {
+  background: var(--pie-cream);
+  border-color: var(--pie-navy);
+  transform: translateY(-1px);
+}
+
+.admin-input:focus-visible,
+.admin-login-button:focus-visible,
+.admin-logout-button:focus-visible,
+.admin-action-button:focus-visible {
+  outline: 3px solid rgba(232, 139, 54, 0.4);
+  outline-offset: 2px;
+}
+
+@keyframes admin-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 900px) {
+  body:has(.admin-page) #root {
+    padding: 1.25rem;
+  }
+
+  .admin-request-card {
+    flex-basis: 300px;
+  }
+}
+
+@media (max-width: 640px) {
+  body:has(.admin-page) #root {
+    padding: 0.75rem;
+  }
+
+  .admin-login-shell {
+    padding: 1rem;
+    border-radius: 16px;
+  }
+
+  .admin-login-title {
+    font-size: 1.7rem;
+  }
+
+  .admin-dashboard::before {
+    font-size: 1.7rem;
+  }
+
+  .admin-request-card {
+    flex-basis: 100%;
+    padding: 0.85rem;
+  }
+
+  .admin-logout-button {
+    width: 100%;
+  }
+}

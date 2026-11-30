@@ -1,13 +1,21 @@
 
 import { useState } from "react";
+import "./assets/css/App.css";
 import Upload from "./upload"
 import { Routes, Route } from "react-router-dom";
 import Edit from "./edit"
 import Fetchfood from "./productdetails"
+import Location  from "./location/location"
 import FetchFood from "./productdetails";
 import Order from "./orders/order";
 import Incoming from "./orders/incomingorders"
 import Outgoing from "./orders/outgoing"
+import Admin from  "./admin"
+import Form from "./becomeone"
+import IncomingAdmin from  "./adminincomin"
+import OutgoingUser from "./useroutgoing"
+import Profile from "./profile"
+import Home from "./home"
 
 
 function App() {
@@ -55,6 +63,7 @@ function App() {
 
             if (isLogin) {
                 const body = {
+                     _id: data._id,
                     name: data.name,
                     role: data.role,
                     status: data.status
@@ -102,35 +111,36 @@ function App() {
                 <Route 
                 path="/"
                 element = {
-                      <div>
-                    <h1>PIE 🍴</h1>
-                    <p>Welcome</p>
-                    <p>You are successfully logged in.</p>
+                      <div className="app-shell">
+                    
+                     <Home/>
 
-                    <p>{currentUser.name}</p>
-                    <p>{currentUser.role}</p>
-                    <p>{currentUser.status}</p>
-
-
-                    <Upload currentUser={currentUser}/>
-
-                    <button onClick={handleLogout}>
+                    <button className="logout-button" onClick={handleLogout}>
                         Log out
                     </button>
                 </div>
                 }
                 />
+                <Route path="upload" element={<Upload  currentUser={currentUser}/>}/>
                 <Route path="/edit-food/:id" element={<Edit/>}/>
                 <Route path="/food/:id" element={<FetchFood/>}/>
                 <Route path="/order/:id" element={<Order/>}></Route>
                 <Route path="/incoming" element={<Incoming/>}></Route>
                 <Route path="outgoing" element={<Outgoing/>}></Route>
+                <Route path="location" element={<Location/>}/>
+                <Route path="/admin" element={<Admin/>} />
+                <Route path = "/Form" element={<Form/>}/>
+                <Route path="/incomingAdmin" element={<IncomingAdmin/>}/>
+                <Route path="/OutgoingUser" element={<OutgoingUser/>}/>
+                <Route path="/Profile" element={<Profile/>}/>
+                <Route path="/home" element={<Home/>}/>
               </Routes>
             ) : (
-                <div>
-                    <p>PIE 🍴</p>
+                <div className="auth-page auth-marketplace-layout">
+                      <p className="auth-brand auth-visual-brand">PIE 🍴</p>
 
                     <button
+                        className="auth-tab auth-tab-login"
                         onClick={() => {
                             setisLogin(true);
                             setmessage("");
@@ -140,6 +150,7 @@ function App() {
                     </button>
 
                     <button
+                        className="auth-tab auth-tab-register"
                         onClick={() => {
                             setisLogin(false);
                             setmessage("");
@@ -148,11 +159,12 @@ function App() {
                         Create Account
                     </button>
 
-                    <p>{isLogin ? "Login" : "Create Account"}</p>
+                    <p className="auth-title auth-form-title">{isLogin ? "Login" : "Create Account"}</p>
 
-                    <form onSubmit={handleLogin}>
+                    <form className="auth-form auth-form-card" onSubmit={handleLogin}>
                         {!isLogin && (
                             <input
+                                className="auth-input auth-input-name"
                                 type="text"
                                 placeholder="Enter name"
                                 value={name}
@@ -162,6 +174,7 @@ function App() {
                         )}
 
                         <input
+                            className="auth-input auth-input-email"
                             type="email"
                             placeholder="Enter email"
                             value={email}
@@ -170,6 +183,7 @@ function App() {
                         />
 
                         <input
+                            className="auth-input auth-input-password"
                             type="password"
                             placeholder="Enter password"
                             value={password}
@@ -177,9 +191,9 @@ function App() {
                             required
                         />
 
-                        <p>{message}</p>
+                        <p className="auth-message auth-form-message">{message}</p>
 
-                        <button type="submit" disabled={loading}>
+                        <button className="auth-submit auth-submit-button" type="submit" disabled={loading}>
                             {loading
                                 ? "Please wait..."
                                 : isLogin
@@ -188,7 +202,8 @@ function App() {
                         </button>
                     </form>
                 </div>
-            )}
+            )};
+            
         </>
     );
 }

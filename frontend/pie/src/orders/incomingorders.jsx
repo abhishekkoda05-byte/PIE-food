@@ -1,8 +1,11 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom"
 import noOrders from "../assets/no_orders.png"
+import "../assets/css/IncomingOrders.css"
 const API = "http://localhost:3000/api";
 
 function Incoming(){
+    const navigate = useNavigate();
  const [ orders, setorders ] = useState([]);
  const [ loading, setloading ] = useState(false);
  const [ message, setmessage ] = useState("");
@@ -111,45 +114,49 @@ function Incoming(){
  
 return (
     <>
-    <p>incoming requests</p>
-       {loading && <p>loading orders...</p>}
-       {message && <p>{message}</p>}
+    <button className="incoming-back-button" onClick={() => navigate(-1)}>Back</button>
+    <p className="incoming-page-subtitle">incoming requests</p>
+       {loading && <p className="incoming-loading">loading orders...</p>}
+       {message && <p className="incoming-message">{message}</p>}
        {orders.length === 0 && !loading && (
-         <div>
-            <img src={noOrders} alt="no orders yet" width= "150"/>
-          <h3>No incoming orders yet</h3>
-          <p>When customers order your food, their orders will appear here.</p>
+        
+         <div className="incoming-empty-state">
+              
+            <img className="incoming-empty-image" src={noOrders} alt="no orders yet" width= "150"/>
+          <h3 className="incoming-empty-title">No incoming orders yet</h3>
+          <p className="incoming-empty-text">When customers order your food, their orders will appear here.</p>
          </div>
        )};
        {orders.map((item) => (
-        <div key={item._id}>
-        <img src={item.food.images[0].imageUrl} alt={item.food.title} width="150"/>
-        <p>{item.food.title}</p>
-         <p>Customer: {item.customer.name}</p>
-        <p>Email: {item.customer.email}</p>
+        <div className="incoming-order-card" key={item._id}>
+        <img className="incoming-food-image" src={item.food.images[0].imageUrl} alt={item.food.title} width="150"/>
+        <p className="incoming-food-title">{item.food.title}</p>
+         <p className="incoming-detail incoming-customer">Customer: {item.customer.name}</p>
+        <p className="incoming-detail incoming-email">Email: {item.customer.email}</p>
 
-        <p>Quantity: {item.quantity}</p>
-        <p>Total: ₹{item.totalPrice}</p>
+        <p className="incoming-detail incoming-quantity">Quantity: {item.quantity}</p>
+        <p className="incoming-detail incoming-total">Total: ₹{item.totalPrice}</p>
 
-        <p>Order type: {item.deliveryType}</p>
+        <p className="incoming-detail incoming-order-type">Order type: {item.deliveryType}</p>
 
         {item.deliveryType === "delivery" && (
-            <p>Address: {item.deliveryAddress}</p>
+            <p className="incoming-detail incoming-address">Address: {item.deliveryAddress}</p>
         )}
-         <p>Status: {item.status}</p>
+         <p className={`incoming-order-status incoming-status-${item.status}`}>Status: {item.status}</p>
 
         {item.status === "pending" && (
             <>
-             <button onClick={() => handleAccept(item._id)} disabled={actionLoading}>Accept</button>
-            <button onClick={() => handleReject(item._id)} disabled={actionLoading}>Reject</button>
+             <button className="incoming-action-button incoming-accept-button" onClick={() => handleAccept(item._id)} disabled={actionLoading}>Accept</button>
+            <button className="incoming-action-button incoming-reject-button" onClick={() => handleReject(item._id)} disabled={actionLoading}>Reject</button>
             </>
         )}
         {item.status === "accepted" && (
-            <button onClick={() => handleFunction(item._id, "preparing")} disabled={actionLoading}>Start preparing</button>
+            <button className="incoming-action-button incoming-status-button" onClick={() => handleFunction(item._id, "preparing")} disabled={actionLoading}>Start preparing</button>
         )};
             
         {item.status === "preparing" && (
             <button
+                className="incoming-action-button incoming-status-button"
                 onClick={() => handleFunction(item._id, "ready")}
                 disabled={actionLoading}
             >
@@ -158,6 +165,7 @@ return (
         )}
         {item.status === "ready" && (
             <button
+                className="incoming-action-button incoming-status-button"
                 onClick={() => handleFunction(item._id, "delivered")}
                 disabled={actionLoading}
             >

@@ -1,0 +1,229 @@
+body:has(.location-page) #root {
+  box-sizing: border-box;
+  width: min(100%, 900px);
+  margin: clamp(1rem, 3vw, 2.5rem) auto;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  display: block;
+  background: #ffffff;
+  border: 1px solid var(--pie-border);
+  border-radius: 24px;
+  box-shadow: 0 16px 44px rgba(23, 43, 77, 0.1);
+}
+
+body:has(.location-page) #root *,
+body:has(.location-page) #root *::before,
+body:has(.location-page) #root *::after {
+  box-sizing: border-box;
+}
+
+.location-page {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.location-back-button {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 42px;
+  padding: 0.6rem 0.95rem;
+  background: #ffffff;
+  border: 1px solid var(--pie-border);
+  border-radius: 10px;
+  color: var(--pie-navy);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.location-back-button::before {
+  content: "←";
+  color: var(--pie-orange);
+}
+
+.location-back-button:hover:not(:disabled) {
+  background: var(--pie-cream);
+  border-color: var(--pie-navy);
+  transform: translateY(-1px);
+}
+
+.location-page-title {
+  margin: 0;
+  color: var(--pie-navy);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.location-page-title::after {
+  content: "Your location helps customers find nearby homemade food providers.";
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--pie-muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+.location-action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.75rem 1.1rem;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease,
+    box-shadow 160ms ease, transform 160ms ease;
+}
+
+.location-get-button {
+  justify-self: start;
+  min-width: 220px;
+  background: #fffaf3;
+  border: 1px solid rgba(232, 139, 54, 0.6);
+  color: var(--pie-navy);
+}
+
+.location-get-button:hover:not(:disabled) {
+  background: var(--pie-cream);
+  border-color: var(--pie-orange);
+  transform: translateY(-1px);
+}
+
+.location-message {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  background: #fff7ee;
+  border: 1px solid #f3d9bc;
+  border-left: 3px solid var(--pie-orange);
+  border-radius: 10px;
+  color: #6b4a28;
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.location-map-card {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  min-width: 0;
+  padding: 1rem;
+  background: var(--pie-cream);
+  border: 1px solid var(--pie-border);
+  border-radius: 18px;
+}
+
+.location-map {
+  grid-column: 1 / -1;
+  width: 100% !important;
+  height: 400px !important;
+  min-width: 0;
+  background: var(--pie-cream);
+  border: 1px solid var(--pie-border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.location-map.leaflet-container {
+  font-family: inherit;
+}
+
+.location-map-card .leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--pie-slate);
+  font-size: 10px;
+}
+
+.location-save-button,
+.location-update-button {
+  background: var(--pie-navy);
+  border: 1px solid var(--pie-navy);
+  color: #ffffff;
+}
+
+.location-save-button:hover:not(:disabled),
+.location-update-button:hover:not(:disabled) {
+  background: var(--pie-slate);
+  border-color: var(--pie-slate);
+  box-shadow: 0 8px 18px rgba(23, 43, 77, 0.18);
+  transform: translateY(-1px);
+}
+
+.location-delete-button {
+  background: #ffffff;
+  border: 1px solid rgba(196, 83, 60, 0.5);
+  color: #8a3f28;
+}
+
+.location-delete-button:hover:not(:disabled) {
+  background: #fff0ee;
+  border-color: #c4533c;
+  transform: translateY(-1px);
+}
+
+.location-action-button:disabled {
+  opacity: 0.68;
+  cursor: wait;
+}
+
+.location-back-button:focus-visible,
+.location-action-button:focus-visible {
+  outline: 3px solid rgba(232, 139, 54, 0.4);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  body:has(.location-page) #root {
+    padding: 1.25rem;
+  }
+
+  .location-map {
+    height: 340px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  body:has(.location-page) #root {
+    margin: 0.75rem auto;
+    padding: 1rem;
+    border-radius: 16px;
+  }
+
+  .location-page-title {
+    font-size: 1.7rem;
+  }
+
+  .location-back-button,
+  .location-get-button {
+    width: 100%;
+  }
+
+  .location-map-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.75rem;
+  }
+
+  .location-map {
+    height: 280px !important;
+    border-radius: 12px;
+  }
+
+  .location-action-button {
+    width: 100%;
+  }
+}

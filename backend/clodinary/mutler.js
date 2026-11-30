@@ -10,6 +10,17 @@ const storage = new CloudinaryStorage({
     }
 });
 
+const profileStorage = new CloudinaryStorage({
+    cloudinary: cloudinary,
+    params: {
+        folder: "pie/profiles",
+        allowed_formats: ["jpg", "jpeg", "png", "webp"]
+    }
+});
+
 const upload = multer({ storage });
+const profileUpload = multer({ storage: profileStorage });
+
+upload.profileUpload = profileUpload;
 
 module.exports = upload;

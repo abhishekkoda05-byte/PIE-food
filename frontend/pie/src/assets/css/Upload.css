@@ -1,0 +1,348 @@
+#root:has(.upload-form) {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  display: block;
+}
+
+#root:has(.upload-form) *,
+#root:has(.upload-form) *::before,
+#root:has(.upload-form) *::after {
+  box-sizing: border-box;
+}
+
+.upload-back-button,
+.upload-nav-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  margin: 0 0.5rem 1rem 0;
+  padding: 0.6rem 0.95rem;
+  border: 1px solid var(--pie-border);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--pie-navy);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease,
+    box-shadow 160ms ease, transform 160ms ease;
+}
+
+.upload-back-button::before {
+  content: "←";
+  margin-right: 0.4rem;
+  color: var(--pie-orange);
+}
+
+.upload-back-button:hover,
+.upload-nav-button:hover {
+  background: var(--pie-cream);
+  border-color: var(--pie-navy);
+  transform: translateY(-1px);
+}
+
+.upload-admin-button {
+  background: var(--pie-cream);
+  border-color: rgba(232, 139, 54, 0.55);
+}
+
+.upload-back-button:focus-visible,
+.upload-nav-button:focus-visible,
+.upload-input:focus-visible,
+.upload-submit-button:focus-visible,
+.upload-delete-button:focus-visible,
+.upload-edit-button:focus-visible {
+  outline: 3px solid rgba(232, 139, 54, 0.4);
+  outline-offset: 2px;
+}
+
+.upload-page-title {
+  width: min(100%, 720px);
+  margin: 0 auto 1.5rem;
+  color: var(--pie-navy);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.upload-page-title::after {
+  content: "Share something homemade with your neighbours.";
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--pie-muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+.upload-form {
+  width: min(100%, 720px);
+  margin: 0 auto;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+  background: #ffffff;
+  border: 1px solid var(--pie-border);
+  border-radius: 22px;
+  box-shadow: 0 16px 40px rgba(23, 43, 77, 0.09);
+}
+
+.upload-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0.75rem 0.9rem;
+  background: var(--pie-cream);
+  border: 1px solid var(--pie-border);
+  border-radius: 10px;
+  color: var(--pie-slate);
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  transition: background-color 160ms ease, border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.upload-input::placeholder {
+  color: #7b8795;
+}
+
+.upload-input:hover {
+  border-color: rgba(23, 43, 77, 0.35);
+}
+
+.upload-input:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--pie-orange);
+  box-shadow: 0 0 0 3px rgba(232, 139, 54, 0.18);
+}
+
+.upload-file-input {
+  grid-column: 1 / -1;
+  padding: 1rem;
+  background: #fffaf3;
+  border: 2px dashed rgba(232, 139, 54, 0.55);
+}
+
+.upload-file-input::file-selector-button {
+  margin-right: 0.8rem;
+  padding: 0.5rem 0.8rem;
+  background: #ffffff;
+  border: 1px solid var(--pie-navy);
+  border-radius: 8px;
+  color: var(--pie-navy);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.upload-file-input::file-selector-button:hover {
+  background: var(--pie-cream);
+  border-color: var(--pie-orange);
+}
+
+.upload-location-input,
+.upload-textarea,
+.upload-submit-button {
+  grid-column: 1 / -1;
+}
+
+.upload-textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.upload-submit-button {
+  justify-self: start;
+  min-width: 220px;
+  min-height: 50px;
+  padding: 0.8rem 1.4rem;
+  background: var(--pie-navy);
+  border: 1px solid var(--pie-navy);
+  border-radius: 10px;
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease,
+    box-shadow 160ms ease, transform 160ms ease;
+}
+
+.upload-submit-button:hover:not(:disabled) {
+  background: var(--pie-slate);
+  border-color: var(--pie-slate);
+  box-shadow: 0 8px 18px rgba(23, 43, 77, 0.2);
+  transform: translateY(-1px);
+}
+
+.upload-submit-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.upload-products {
+  width: min(100%, 1040px);
+  margin: 2rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.upload-product-card {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  min-width: 0;
+  padding: 1rem;
+  background: #ffffff;
+  border: 1px solid var(--pie-border);
+  border-radius: 16px;
+  box-shadow: 0 10px 26px rgba(23, 43, 77, 0.08);
+}
+
+.upload-product-link {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.upload-product-link:hover .upload-product-title {
+  color: var(--pie-orange);
+}
+
+.upload-product-image {
+  display: block;
+  width: 100%;
+  height: 150px;
+  background: var(--pie-cream);
+  border-radius: 12px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.upload-product-title {
+  margin: 0;
+  color: var(--pie-navy);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.upload-product-price {
+  margin: 0;
+  color: var(--pie-orange);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.upload-delete-button,
+.upload-edit-button {
+  min-height: 42px;
+  width: 100%;
+  padding: 0.6rem 1rem;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.upload-delete-button {
+  background: #ffffff;
+  border: 1px solid rgba(232, 139, 54, 0.6);
+  color: var(--pie-navy);
+}
+
+.upload-delete-button:hover {
+  background: #fff7ee;
+  border-color: var(--pie-orange);
+  transform: translateY(-1px);
+}
+
+.upload-edit-button {
+  background: var(--pie-navy);
+  border: 1px solid var(--pie-navy);
+  color: #ffffff;
+}
+
+.upload-edit-button:hover {
+  background: var(--pie-slate);
+  border-color: var(--pie-slate);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 900px) {
+  #root:has(.upload-form) {
+    padding: 1.25rem;
+  }
+
+  .upload-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .upload-title-input,
+  .upload-price-input {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  #root:has(.upload-form) {
+    padding: 0.75rem;
+  }
+
+  .upload-back-button,
+  .upload-nav-button {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .upload-page-title {
+    font-size: 1.7rem;
+  }
+
+  .upload-page-title::after {
+    font-size: 0.88rem;
+  }
+
+  .upload-form {
+    gap: 0.85rem;
+    padding: 1rem;
+    border-radius: 16px;
+  }
+
+  .upload-input {
+    font-size: 0.92rem;
+  }
+
+  .upload-submit-button {
+    width: 100%;
+    min-width: 0;
+    justify-self: stretch;
+  }
+
+  .upload-products {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 1.25rem;
+  }
+
+  .upload-product-image {
+    height: 180px;
+  }
+}

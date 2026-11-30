@@ -1,0 +1,500 @@
+:root {
+  color-scheme: light;
+  --pie-navy: #172b4d;
+  --pie-navy-soft: #25364a;
+  --pie-cream: #f8f5ef;
+  --pie-orange: #e88b36;
+  --pie-slate: #25364a;
+  --pie-muted: #6b7888;
+  --pie-border: #e8e8e8;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--pie-cream);
+  color: var(--pie-slate);
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root:has(.auth-marketplace-layout) {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  display: grid;
+  place-items: center;
+}
+
+.auth-marketplace-layout,
+.auth-marketplace-layout * {
+  box-sizing: border-box;
+}
+
+.auth-marketplace-layout {
+  width: min(100%, 1080px);
+  min-height: 640px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.5fr) minmax(0, 0.55fr);
+  grid-template-rows: auto auto 1fr;
+  background: #ffffff;
+  border: 1px solid var(--pie-border);
+  border-radius: 28px;
+  box-shadow: 0 20px 60px rgba(23, 43, 77, 0.1);
+  overflow: hidden;
+}
+
+.auth-marketplace-layout::before {
+  content: "";
+  grid-column: 1;
+  grid-row: 1 / -1;
+  background-image: linear-gradient(
+      180deg,
+      rgba(23, 43, 77, 0.86) 0%,
+      rgba(23, 43, 77, 0.32) 48%,
+      rgba(23, 43, 77, 0.78) 100%
+    ),
+    url("https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1200&q=85");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  z-index: 0;
+}
+
+.auth-marketplace-layout::after {
+  content: "Homemade food, from local creators to your table.";
+  grid-column: 1;
+  grid-row: 1 / -1;
+  z-index: 2;
+  align-self: end;
+  justify-self: start;
+  max-width: 32ch;
+  margin: 0 2.5rem 2.75rem;
+  padding: 0.85rem 1.1rem;
+  background: rgba(255, 255, 255, 0.94);
+  border-left: 3px solid var(--pie-orange);
+  border-radius: 0 12px 12px 0;
+  color: var(--pie-slate);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+.auth-visual-brand {
+  grid-column: 1;
+  grid-row: 1;
+  z-index: 2;
+  align-self: start;
+  justify-self: start;
+  margin: 2.75rem 0 0 2.5rem;
+  color: #ffffff;
+  font-family: "Comic Sans MS", "Comic Neue", "Segoe Print", "Bradley Hand",
+    cursive;
+  font-size: clamp(2.4rem, 5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-shadow: 0 3px 14px rgba(23, 43, 77, 0.4);
+}
+
+.auth-visual-brand::before {
+  content: "HOMEMADE FOOD MARKETPLACE";
+  display: block;
+  margin-bottom: 0.7rem;
+  color: var(--pie-orange);
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-shadow: none;
+}
+
+.auth-visual-brand::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin-top: 0.7rem;
+  background: var(--pie-orange);
+  border-radius: 999px;
+}
+
+.auth-tab {
+  grid-row: 1;
+  z-index: 1;
+  align-self: start;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0.7rem 0.6rem;
+  background: var(--pie-cream);
+  border: 1px solid var(--pie-border);
+  border-radius: 12px;
+  color: var(--pie-muted);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease,
+    color 160ms ease, box-shadow 160ms ease;
+}
+
+.auth-tab:hover {
+  border-color: var(--pie-navy);
+  color: var(--pie-navy);
+}
+
+.auth-tab:focus-visible,
+.auth-submit-button:focus-visible {
+  outline: 3px solid rgba(232, 139, 54, 0.55);
+  outline-offset: 2px;
+}
+
+.auth-tab-login {
+  grid-column: 2;
+  margin: 2.75rem 0.25rem 0 2.25rem;
+}
+
+.auth-tab-register {
+  grid-column: 3;
+  margin: 2.75rem 2.25rem 0 0.25rem;
+}
+
+.auth-tab-login,
+.auth-marketplace-layout:has(.auth-input-name) .auth-tab-register {
+  background: var(--pie-navy);
+  border-color: var(--pie-navy);
+  color: #ffffff;
+}
+
+.auth-marketplace-layout:has(.auth-input-name) .auth-tab-login {
+  background: var(--pie-cream);
+  border-color: var(--pie-border);
+  color: var(--pie-muted);
+}
+
+.auth-form-title {
+  grid-column: 2 / -1;
+  grid-row: 2;
+  margin: 1.75rem 2.25rem 0.5rem;
+  color: var(--pie-navy);
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.auth-form-title::after {
+  content: "Welcome back to PIE. Homemade goodness is waiting.";
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--pie-muted);
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.auth-marketplace-layout:has(.auth-input-name) .auth-form-title::after {
+  content: "Join PIE to discover homemade meals from local creators.";
+}
+
+.auth-form-card {
+  grid-column: 2 / -1;
+  grid-row: 3;
+  align-self: start;
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  margin: 0.5rem 2.25rem 2.75rem;
+}
+
+.auth-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0.85rem 1rem;
+  background: #fbfaf7;
+  border: 1px solid #d9d9d9;
+  border-radius: 12px;
+  color: var(--pie-slate);
+  font: inherit;
+  font-size: 0.96rem;
+  line-height: 1.4;
+  transition: background-color 160ms ease, border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.auth-input::placeholder {
+  color: #8a95a3;
+}
+
+.auth-input:hover {
+  border-color: #b9c2ce;
+}
+
+.auth-input:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--pie-navy);
+  box-shadow: 0 0 0 3px rgba(23, 43, 77, 0.1);
+}
+
+.auth-form-message {
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  background: #fdf7ef;
+  border: 1px solid #f3d9bc;
+  border-left: 3px solid var(--pie-orange);
+  border-radius: 10px;
+  color: #6b4a28;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.auth-form-message:empty {
+  display: none;
+}
+
+.auth-submit-button {
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0.9rem 1rem;
+  background: var(--pie-navy);
+  border: 1px solid var(--pie-navy);
+  border-radius: 12px;
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(23, 43, 77, 0.16);
+  transition: background-color 160ms ease, border-color 160ms ease,
+    box-shadow 160ms ease, transform 160ms ease;
+}
+
+.auth-submit-button:hover:not(:disabled) {
+  background: var(--pie-navy-soft);
+  border-color: var(--pie-navy-soft);
+  box-shadow: 0 10px 22px rgba(23, 43, 77, 0.2);
+  transform: translateY(-1px);
+}
+
+.auth-submit-button:disabled {
+  background: #61718a;
+  border-color: #61718a;
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+@media (max-width: 900px) {
+  .auth-marketplace-layout {
+    width: min(100%, 860px);
+    min-height: 600px;
+  }
+
+  .auth-visual-brand {
+    margin-left: 2rem;
+  }
+
+  .auth-marketplace-layout::after {
+    margin-right: 1.75rem;
+    margin-left: 1.75rem;
+  }
+
+  .auth-tab-login {
+    margin-left: 1.75rem;
+  }
+
+  .auth-tab-register {
+    margin-right: 1.75rem;
+  }
+
+  .auth-form-title {
+    margin-right: 1.75rem;
+    margin-left: 1.75rem;
+  }
+
+  .auth-form-card {
+    margin-right: 1.75rem;
+    margin-left: 1.75rem;
+  }
+}
+
+@media (max-width: 760px) {
+  #root:has(.auth-marketplace-layout) {
+    padding: 1rem;
+  }
+
+  .auth-marketplace-layout {
+    width: 100%;
+    min-height: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto 1fr;
+    border-radius: 22px;
+  }
+
+  .auth-marketplace-layout::before {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    min-height: 260px;
+    background-position: center 45%;
+  }
+
+  .auth-marketplace-layout::after {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    align-self: end;
+    margin: 0 1.5rem 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  .auth-visual-brand {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin: 1.5rem 0 0 1.5rem;
+    font-size: 2.6rem;
+  }
+
+  .auth-tab {
+    grid-row: 2;
+    min-height: 48px;
+  }
+
+  .auth-tab-login {
+    grid-column: 1;
+    margin: 1.5rem 0.35rem 0 1.5rem;
+  }
+
+  .auth-tab-register {
+    grid-column: 2;
+    margin: 1.5rem 1.5rem 0 0.35rem;
+  }
+
+  .auth-form-title {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin: 1.25rem 1.5rem 0.25rem;
+    font-size: 1.45rem;
+  }
+
+  .auth-form-card {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    margin: 0.25rem 1.5rem 1.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  #root:has(.auth-marketplace-layout) {
+    padding: 0;
+  }
+
+  .auth-marketplace-layout {
+    border-right: 0;
+    border-left: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .auth-marketplace-layout::before {
+    min-height: 190px;
+    background-position: center 40%;
+  }
+
+  .auth-marketplace-layout::after {
+    margin: 0 1.15rem 1.1rem;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.84rem;
+  }
+
+  .auth-visual-brand {
+    margin: 1.1rem 0 0 1.15rem;
+    font-size: 2.15rem;
+  }
+
+  .auth-visual-brand::before {
+    font-size: 0.6rem;
+  }
+
+  .auth-tab {
+    font-size: 0.85rem;
+  }
+
+  .auth-tab-login {
+    margin: 1.1rem 0.25rem 0 1.15rem;
+  }
+
+  .auth-tab-register {
+    margin: 1.1rem 1.15rem 0 0.25rem;
+  }
+
+  .auth-form-title {
+    margin: 1rem 1.15rem 0.25rem;
+    font-size: 1.35rem;
+  }
+
+  .auth-form-card {
+    gap: 0.8rem;
+    margin: 0.25rem 1.15rem 1.5rem;
+  }
+
+  .auth-input,
+  .auth-submit-button {
+    min-height: 48px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .auth-marketplace-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto auto;
+  }
+
+  .auth-tab-login {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 1rem 1rem 0;
+  }
+
+  .auth-tab-register {
+    grid-column: 1;
+    grid-row: 3;
+    margin: 0.6rem 1rem 0;
+  }
+
+  .auth-form-title {
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  .auth-form-card {
+    grid-column: 1;
+    grid-row: 5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-tab,
+  .auth-input,
+  .auth-submit-button {
+    transition: none;
+  }
+}

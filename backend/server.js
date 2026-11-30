@@ -25,6 +25,13 @@ app.use("/api", providerRouter);
 app.use("/api", orderRouter);
 app.use("/api", locationRouter);
 
+app.get("/health", (req, res) => {
+    res.status(200).json({
+        status : "ok",
+        message : "Pie backend is running"
+    })
+})
+
 async function connect(){
     await connectDB();
 

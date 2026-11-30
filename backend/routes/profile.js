@@ -4,6 +4,7 @@ const bcrypt = require("bcrypt");
 
 const User = require("../schema/users");
 const middleware = require("../middleware/middleware");
+const upload = require("../clodinary/mutler");
   
 // geting the details 
  profileRouter.get("/profile", middleware, async (req, res) => {
@@ -19,16 +20,17 @@ const middleware = require("../middleware/middleware");
     }
  });
  //update 
- profileRouter.put("/profile", middleware, async (req, res) => {
+  profileRouter.put("/profile", middleware, async (req, res) => {
     try{
      const { name, phoneNumber, bio, location, profileImage } = req.body;
+     const safeProfileImage = typeof profileImage === "string" && /^https?:\/\//.test(profileImage) ? profileImage : "";
      
      const updated = await User.findByIdAndUpdate( 
         req.userId,{
             $set : {
                 name,
                 bio,
-                profileImage,
+                profileImage: safeProfileImage,
                 location,
                 phoneNumber
             }
@@ -46,8 +48,29 @@ const middleware = require("../middleware/middleware");
         console.error(error.message || "server issues ");
         return res.status(500).json({message:"server issues "})
     }
- });
- // passchange
+  });
+
+profileRouter.put("/profile-image", middleware, upload.profileUpload.single("profileImage"), async (req, res) => {
+    try{
+     if(!req.file){
+       return res.status(400).json({message : "profile image is required"});
+     }
+     const updated = await User.findByIdAndUpdate(
+        req.userId,
+        {$set : {profileImage : req.file.path}},
+        {new : true, runValidators : true}
+     ).select("-password");
+     if(!updated){
+       return res.status(404).json({message :"user not found"});
+     }
+     res.status(200).json({message:"profile image updated", profileImage:req.file.path, user:updated})
+    }catch(error){
+       console.error(error.message || "server issues ");
+       return res.status(500).json({message:"server issues "})
+    }
+});
+
+  // passchange
 profileRouter.put("/changepass", middleware, async (req, res) => {
     try{
      const { currentPassword, newPassword } = req.body;

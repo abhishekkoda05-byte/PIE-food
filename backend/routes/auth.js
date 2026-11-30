@@ -71,6 +71,7 @@
       );
       res.status(200).json({message : "created sucessfully",
          token:token,
+          _id: existingUser._id,
           name:existingUser.name,
           role : existingUser.role,
           status : existingUser.status
@@ -85,7 +86,7 @@
  
  ///admin login 
 
-router.post("/login1", async (req, res) => {
+router.post("/login1",  async (req, res) => {
     try {
         const { email, password } = req.body;
 

@@ -1,0 +1,306 @@
+#root:has(.outgoing-page),
+#root:has(.outgoing-state),
+#root:has(.outgoing-error-state) {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: clamp(1rem, 3vw, 2.5rem);
+}
+
+#root:has(.outgoing-page) *,
+#root:has(.outgoing-page) *::before,
+#root:has(.outgoing-page) *::after {
+  box-sizing: border-box;
+}
+
+#root:has(.outgoing-state),
+#root:has(.outgoing-error-state) {
+  display: grid;
+  place-items: center;
+}
+
+.outgoing-page {
+  width: min(100%, 620px);
+  margin: 0 auto;
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: #ffffff;
+  border: 1px solid var(--pie-border);
+  border-radius: 22px;
+  box-shadow: 0 16px 40px rgba(23, 43, 77, 0.09);
+}
+
+.outgoing-back-button {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 42px;
+  padding: 0.6rem 0.95rem;
+  background: #ffffff;
+  border: 1px solid var(--pie-border);
+  border-radius: 10px;
+  color: var(--pie-navy);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.outgoing-back-button::before {
+  content: "←";
+  color: var(--pie-orange);
+}
+
+.outgoing-back-button:hover:not(:disabled) {
+  background: var(--pie-cream);
+  border-color: var(--pie-navy);
+  transform: translateY(-1px);
+}
+
+.outgoing-page-title {
+  margin: 0;
+  color: var(--pie-navy);
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.outgoing-page-title::after {
+  content: "";
+  display: block;
+  width: 46px;
+  height: 3px;
+  margin-top: 0.6rem;
+  background: var(--pie-orange);
+  border-radius: 999px;
+}
+
+.outgoing-user-name {
+  margin: 0;
+  color: var(--pie-slate);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.outgoing-status-message {
+  margin: 0;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--pie-border);
+  border-left-width: 4px;
+  border-radius: 12px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.outgoing-status-pending {
+  background: #fff7ee;
+  border-color: #f3d9bc;
+  border-left-color: var(--pie-orange);
+  color: #6b4a28;
+}
+
+.outgoing-status-approved {
+  background: #eef8f1;
+  border-color: #cfe8d7;
+  border-left-color: #2f8f57;
+  color: #1f6b42;
+}
+
+.outgoing-status-rejected {
+  background: #fff0ee;
+  border-color: #f2cdc6;
+  border-left-color: #c4533c;
+  color: #8a3f28;
+}
+
+.outgoing-status-none {
+  background: #f5f6f7;
+  border-color: var(--pie-border);
+  border-left-color: var(--pie-slate);
+  color: var(--pie-slate);
+}
+
+.outgoing-status-value {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.25rem auto;
+  padding: 0.45rem 0.8rem;
+  background: #f5f6f7;
+  border: 1px solid var(--pie-border);
+  border-radius: 999px;
+  color: var(--pie-slate);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.outgoing-status-pending ~ .outgoing-status-value {
+  background: #fff7ee;
+  border-color: #f3d9bc;
+  color: #9a5b1e;
+}
+
+.outgoing-status-approved ~ .outgoing-status-value {
+  background: #eef8f1;
+  border-color: #cfe8d7;
+  color: #1f6b42;
+}
+
+.outgoing-status-rejected ~ .outgoing-status-value {
+  background: #fff0ee;
+  border-color: #f2cdc6;
+  color: #8a3f28;
+}
+
+.outgoing-status-none ~ .outgoing-status-value {
+  background: #f5f6f7;
+  border-color: var(--pie-border);
+  color: var(--pie-slate);
+}
+
+.outgoing-refresh-button,
+.outgoing-retry-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.75rem 1.25rem;
+  background: var(--pie-navy);
+  border: 1px solid var(--pie-navy);
+  border-radius: 10px;
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease,
+    box-shadow 160ms ease, transform 160ms ease;
+}
+
+.outgoing-refresh-button {
+  justify-self: stretch;
+}
+
+.outgoing-refresh-button:hover:not(:disabled),
+.outgoing-retry-button:hover:not(:disabled) {
+  background: var(--pie-slate);
+  border-color: var(--pie-slate);
+  box-shadow: 0 8px 18px rgba(23, 43, 77, 0.18);
+  transform: translateY(-1px);
+}
+
+.outgoing-refresh-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.outgoing-back-button:focus-visible,
+.outgoing-refresh-button:focus-visible,
+.outgoing-retry-button:focus-visible {
+  outline: 3px solid rgba(232, 139, 54, 0.4);
+  outline-offset: 2px;
+}
+
+.outgoing-state {
+  width: min(100%, 520px);
+  margin: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: #ffffff;
+  border: 1px solid var(--pie-border);
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(23, 43, 77, 0.08);
+  color: var(--pie-slate);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.outgoing-loading::after {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-left: 0.6rem;
+  border: 2px solid var(--pie-border);
+  border-top-color: var(--pie-orange);
+  border-radius: 50%;
+  vertical-align: middle;
+  animation: outgoing-spin 800ms linear infinite;
+}
+
+.outgoing-error {
+  color: #8a3f28;
+}
+
+.outgoing-error-state {
+  width: min(100%, 520px);
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+}
+
+.outgoing-retry-button {
+  justify-self: center;
+}
+
+@keyframes outgoing-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 900px) {
+  #root:has(.outgoing-page),
+  #root:has(.outgoing-state),
+  #root:has(.outgoing-error-state) {
+    padding: 1.25rem;
+  }
+
+  .outgoing-page {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  #root:has(.outgoing-page),
+  #root:has(.outgoing-state),
+  #root:has(.outgoing-error-state) {
+    padding: 0.75rem;
+  }
+
+  .outgoing-page {
+    gap: 0.9rem;
+    padding: 1rem;
+    border-radius: 16px;
+  }
+
+  .outgoing-page-title {
+    font-size: 1.5rem;
+  }
+
+  .outgoing-status-message {
+    padding: 0.9rem 1rem;
+    font-size: 0.98rem;
+  }
+
+  .outgoing-back-button,
+  .outgoing-refresh-button,
+  .outgoing-retry-button {
+    width: 100%;
+  }
+}

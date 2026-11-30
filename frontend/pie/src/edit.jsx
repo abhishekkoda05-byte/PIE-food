@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react"
 import { useParams, useNavigate } from "react-router-dom";
+import "./assets/css/Edit.css";
 
 
 function Edit(){
@@ -83,38 +84,41 @@ function Edit(){
     }
 
     if(fetchloading){
-        return ( <><h1>loading food details... </h1></>)
+        return ( <><h1 className="edit-loading">loading food details... </h1></>)
     }
     return (
         <>
-         <h1>update food </h1>
-         <form onSubmit={update}>
-             <input type="text" placeholder="title" 
+        <button className="product-back-button edit-back-button" onClick={() => navigate(-1)}>Back</button>
+         <h1 className="edit-page-title">update food </h1>
+         <form className="edit-form" onSubmit={update}>
+             <input className="edit-input edit-title-input" type="text" placeholder="title" 
              value={title}
              onChange={(e) => settitle(e.target.value)}
              required
              />
-                <input type="number" placeholder="price" 
+                <input className="edit-input edit-price-input" type="number" placeholder="price" 
              value={price}
              onChange={(e) => setprice(e.target.value)}
              required
              />
              <textarea
+              className="edit-input edit-textarea"
               placeholder="description"
               value={description}
               onChange={(e) => setdescription(e.target.value)}
               required
              />
              <input
+                className="edit-input edit-file-input"
                 type="file"
                 accept="image/*"
                 multiple
                 onChange={(e) => setimages(Array.from(e.target.files))}
             />
              {oldimages.map((image) => (
-                <img key={image._id} src={image.imageUrl} alt={image.title} width="120"/>
+                <img className="edit-image-preview" key={image._id} src={image.imageUrl} alt={image.title} width="120"/>
              ))}
-             <button type="submit" disabled={loading}>{loading ? "uploading..." : "upload"}</button>
+             <button className="edit-submit-button" type="submit" disabled={loading}>{loading ? "uploading..." : "upload"}</button>
          </form>
         </>
     )

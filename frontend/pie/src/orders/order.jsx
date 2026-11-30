@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
+import "../assets/css/Order.css";
  
 const API = "http://localhost:3000/api"
 function OrderForm(){
+    const navigate = useNavigate();
     const { id } = useParams();
     const [ food, setfood ] = useState(null);
     const [ quantity, setquantity ] = useState(1);
@@ -70,47 +72,50 @@ function OrderForm(){
         }
     }
     if(!food){
-        return <p>{message || "loading details..."}</p>
+        return <p className="order-state">{message || "loading details..."}</p>
     }
- return (
-    <div>
-             <h1>place your order </h1>
+  return (
+    <div className="order-page">
+        <button className="order-back-button" onClick={() => navigate(-1)}>Back</button>
+             <h1 className="order-page-title">place your order </h1>
       
-      <img src={food.images?.[0]?.imageUrl} alt={food.title} width= "120" />
-      <p>{food.title}</p>
-      <p>{food.price}</p>
+      <img className="order-food-image" src={food.images?.[0]?.imageUrl} alt={food.title} width= "120" />
+      <p className="order-food-title">{food.title}</p>
+      <p className="order-food-price">{food.price}</p>
 
-      <p>quantity</p>
+      <p className="order-field-label">quantity</p>
 
       <input
+       className="order-input order-quantity-input"
        type="number"
        min="1"
        value={quantity}
        onChange={(e) => setquantity(Number(e.target.value))}
       />
       <br/><br/>
-      <p>delivery type</p>
-      <select value={deliveryType} onChange={(e) => setdeliverType(e.target.value)}>
+      <p className="order-field-label">delivery type</p>
+      <select className="order-input order-delivery-select" value={deliveryType} onChange={(e) => setdeliverType(e.target.value)}>
          <option value="delivery">delivery</option>
          <option value="pickup">pickup</option>
       </select>
           <br /><br /> 
           { deliveryType === "delivery" && (
-            <div>
+            <div className="order-address-field">
                 <textarea
+                 className="order-input order-textarea"
                  value={deliveryAddress}
                  onChange={(e) => setdeliveryAddress(e.target.value)}
                  placeholder = "enter delivery adress"
                 />
             </div>
           )}
-              <p>Total price = ${food.price * quantity}</p>
+              <p className="order-total">Total price = ${food.price * quantity}</p>
                  
-             <button onClick={orderFood} disabled={loading}>{loading ? "Placing Order..." : "place order"}</button>
-             {message && <p>{message}</p>}
+             <button className="order-submit-button" onClick={orderFood} disabled={loading}>{loading ? "Placing Order..." : "place order"}</button>
+             {message && <p className="order-message">{message}</p>}
          </div>
     
- )
+)
 }
 
 

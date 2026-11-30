@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import "./assets/css/Upload.css";
 
 function Upload({currentUser}){
+   console.log("Current User:", JSON.stringify(currentUser, null, 2));
     const navigate = useNavigate();
     const [ title, settitle ] = useState("");
     const [ price, setprice ] = useState("");
@@ -68,7 +70,7 @@ function Upload({currentUser}){
             await fetchProducts();
 
         }catch(error){
-            console.error("server issues", error.message);
+           alert(error.message)
         }finally{
             setloading(false);
         }
@@ -89,21 +91,26 @@ function Upload({currentUser}){
         alert("food deleted successfully");
         await fetchProducts();
        }catch(error){
-        console.log(error.message);
-        throw new Error(error.message ,"server issues");
+        console.error(error.message)
         
        }
      }
     return (
         <>
-        <button onClick={() => navigate("/incoming")}>
+         <button className="upload-back-button" onClick={() => navigate(-1)}>Back</button>
+        <button className="upload-nav-button" onClick={() => navigate("/incoming")}>
             Incoming Orders
         </button>
-        <button onClick={() => navigate("/outgoing")}>My orders </button>
-         <h1>Uplaod food </h1>
-          <form onSubmit={handleUpload}> 
+       
+       
+        <button className="upload-nav-button upload-admin-button" onClick={() => navigate("/Admin")}>Admin Only</button>
+        
+      
+         <h1 className="upload-page-title">Uplaod food </h1>
+          <form className="upload-form" onSubmit={handleUpload}> 
 
             <input
+         className="upload-input upload-file-input"
          type="file"
          accept="image/*"
          multiple
@@ -114,6 +121,7 @@ function Upload({currentUser}){
          />
 
          <input
+         className="upload-input upload-title-input"
          type="text"
          placeholder="title"
          value={title}
@@ -122,6 +130,7 @@ function Upload({currentUser}){
          />
 
          <input 
+         className="upload-input upload-price-input"
          type="number"
          placeholder="price"
          value={price}
@@ -129,6 +138,7 @@ function Upload({currentUser}){
          required
          />
            <input 
+         className="upload-input upload-location-input"
          type="text"
          placeholder="location"
          value={location}
@@ -137,29 +147,30 @@ function Upload({currentUser}){
          />
 
             <textarea
+          className="upload-input upload-textarea"
           placeholder="Food description"
           value={description}
           onChange={(e) => setdescription(e.target.value)}
           required
         /> 
-        <button type="submit" disabled={loading}>{loading ? "uploading..." : "uploadfood"}</button>
+        <button className="upload-submit-button" type="submit" disabled={loading}>{loading ? "uploading..." : "uploadfood"}</button>
           </form>
        
-        <div>
+        <div className="upload-products">
            {
             food.map((item) => {
-                console.log(item.images[0]);
+            
                 return (
-                  item.provider === currentUser._id && (
-                        <div key={item._id}>
-                       <Link to={`/food/${item._id}`}>
-                       <img src={item.images[0].imageUrl} alt={item.title}
+                  item.owner === currentUser._id && (
+                        <div className="upload-product-card" key={item._id}>
+                       <Link className="upload-product-link" to={`/food/${item._id}`}>
+                       <img className="upload-product-image" src={item.images[0].imageUrl} alt={item.title}
                         width="150"/>
-                       <h1>{item.title}</h1>
-                       <p>{item.price}</p>
-                       <button onClick={() => Delete(item._id)}>Delete</button>
-                       <button onClick={() => navigate(`/edit-food/${item._id}`)}>Edit</button>
+                       <h1 className="upload-product-title">{item.title}</h1>
+                       <p className="upload-product-price">{item.price}</p>
                        </Link>
+                       <button className="upload-delete-button" onClick={() => Delete(item._id)}>Delete</button>
+                       <button className="upload-edit-button" onClick={() => navigate(`/edit-food/${item._id}`)}>Edit</button>
                     </div>
                   )
                 )

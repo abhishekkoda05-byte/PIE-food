@@ -63,7 +63,7 @@ const middleware = require("../middleware/middleware");
     return res.status(404).json({message : "location not found"});
    };
    res.status(200).json({message : "location fetched", savedLocation});
-    }catch(error){P
+    }catch(error){
         console.error(error.message);
         return res.status(500).json({message : "server issues"});
     }
@@ -199,11 +199,26 @@ locationRouter.post("/delivery", middleware, async (req, res) => {
         : "delivery not available",
       distance: roundedDistance,
       deliveryRadius: providerLocation.deliveryRadius,
-      available
-    });
+      available,
+      customerLocation: {
+    latitude: customerLocation.latitude,
+    longitude: customerLocation.longitude
+    },
+
+    providerLocation: {
+        latitude: providerLocation.latitude,
+        longitude: providerLocation.longitude
+    }
+        });
+      
+        console.log("Customer ID:", req.userId);
+        console.log("Provider ID:", providerId);
+
+        console.log("Customer location:", customerLocation);
+        console.log("Provider location:", providerLocation);
     }catch(error){
         consol.error(error.message);
-        return res.staatus(500).json({message : "server issues"});
+        return res.status(500).json({message : "server issues"});
     }
 });
 
