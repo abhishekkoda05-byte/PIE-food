@@ -16,6 +16,7 @@ import IncomingAdmin from  "./adminincomin"
 import OutgoingUser from "./useroutgoing"
 import Profile from "./profile"
 import Home from "./home"
+import API from "./api";
 
 
 function App() {
@@ -44,7 +45,7 @@ function App() {
                 : { name, email, password };
 
             const response = await fetch(
-                `http://localhost:3000/api${endpoint}`,
+                `${API}/api${endpoint}`,
                 {
                     method: "POST",
                     headers: {

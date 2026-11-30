@@ -1,6 +1,7 @@
 import { useState } from "react"
 import Incoming from "./adminincomin"
 import "./assets/css/Admin.css"
+import API from "./api";
 
 function AdminLogin(){
 
@@ -19,7 +20,7 @@ function AdminLogin(){
     setmessage("");
   
     try{
-     const response = await fetch("http://localhost:3000/api/login1",{
+     const response = await fetch(`${API}/api/login1`,{
         method : "POST",
         headers : {
             "Content-Type" : "application/json"

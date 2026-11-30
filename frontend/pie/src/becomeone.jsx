@@ -1,6 +1,7 @@
 import { useState } from "react"
 import {useNavigate } from "react-router-dom"
 import "./assets/css/BecomeOne.css"
+import API from "./api";
 
 function Form(){
     const navigate = useNavigate();
@@ -13,7 +14,7 @@ function Form(){
         setloading(true);
         setmessage("");
         try{
-           const response = await fetch("http://localhost:3000/api/request", {
+           const response = await fetch(`${API}/api/request`, {
             method : "POST",
             headers : {
                 Authorization : `Bearer ${token}`

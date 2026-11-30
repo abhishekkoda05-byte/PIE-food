@@ -1,6 +1,7 @@
 import { useState , useEffect } from "react";
 import { useNavigate  } from "react-router-dom";
 import "./assets/css/Profile.css";
+import API from "./api";
 
 const PROFILE_FALLBACK = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Crect width='150' height='150' fill='%23F8F5EF'/%3E%3Ccircle cx='75' cy='57' r='28' fill='%23E8E8E8'/%3E%3Cpath d='M20 142c6-30 27-47 55-47s49 17 55 47' fill='%23E8E8E8'/%3E%3C/svg%3E";
 
@@ -24,7 +25,7 @@ function Profile(){
         setloading(true);
         setmessage("");
         try{
-          const response = await fetch("http://localhost:3000/api/profile", { 
+          const response = await fetch(`${API}/api/profile`, { 
             method : "GET",
             headers : {
                 Authorization :`Bearer ${token}`
@@ -60,7 +61,7 @@ function Profile(){
   setmessage("");
   try{
     const token = localStorage.getItem("pietoken");
-     const response = await fetch("http://localhost:3000/api/profile",{
+     const response = await fetch(`${API}/api/profile`,{
         method : "PUT",
         headers : {
             "Content-Type" : "application/json",
@@ -95,7 +96,7 @@ function Profile(){
   setmessage("");
   try{
     const token = localStorage.getItem("pietoken");
-   const response = await fetch("http://localhost:3000/api/changepass", {
+   const response = await fetch(`${API}/api/changepass`, {
     method : "PUT",
     headers : {
       "Content-Type" : "application/json",
@@ -236,7 +237,7 @@ setmessage(error.message);
                             const token = localStorage.getItem("pietoken");
                             const formData = new FormData();
                             formData.append("profileImage", file);
-                            const response = await fetch("http://localhost:3000/api/profile-image", {
+                            const response = await fetch(`${API}/api/profile-image`, {
                                 method: "PUT",
                                 headers: {
                                     Authorization: `Bearer ${token}`

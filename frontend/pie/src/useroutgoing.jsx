@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate  } from "react-router-dom";
 import "./assets/css/OutgoingUser.css";
+import API from "./api";
 
 function OutgoingUser() {
     const navigate = useNavigate();
@@ -16,7 +17,7 @@ function OutgoingUser() {
         try {
             const token = localStorage.getItem("pietoken");
 
-            const response = await fetch("http://localhost:3000/api/outgoing", {
+            const response = await fetch(`${API}/api/outgoing`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

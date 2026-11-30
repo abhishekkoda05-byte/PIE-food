@@ -2,7 +2,8 @@ import { useState, useEffect } from "react";
 import { useNavigate} from "react-router-dom"
 import noOrders from "../assets/no_orders.png"
 import "../assets/css/Outgoing.css"
-const API = "http://localhost:3000/api";
+import APi from "../api";
+const API = `${APi}/api`;
 
 function  Outgoing(){
     const navigate = useNavigate();

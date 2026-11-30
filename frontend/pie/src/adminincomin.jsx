@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react" 
+import API from "./api";
 
 
 function AdminIncoming(){
@@ -12,7 +13,7 @@ function AdminIncoming(){
      setloading(true);
      setmessage("");
      try{
-      const response  = await fetch("http://localhost:3000/api/incoming", {
+      const response  = await fetch(`${API}/api/incoming`, {
         method : "GET",
         headers : {
             Authorization : `Bearer ${token}`
@@ -38,7 +39,7 @@ function AdminIncoming(){
     setloading(true);
     setmessage("");
     try{
-       const response = await fetch(`http://localhost:3000/api/${id}/approve`, {
+       const response = await fetch(`${API}/api/${id}/approve`, {
         method : "PATCH",
         headers : {
             Authorization : `Bearer ${token}`
@@ -65,7 +66,7 @@ function AdminIncoming(){
     setloading(true);
     setmessage("");
     try{
-       const response = await fetch(`http://localhost:3000/api/${id}/rejected`, {
+       const response = await fetch(`${API}/api/${id}/rejected`, {
         method : "PATCH",
         headers : {
             Authorization : `Bearer ${token}`

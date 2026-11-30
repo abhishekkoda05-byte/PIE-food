@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import "../assets/css/Order.css";
+import APi from "../api";
  
-const API = "http://localhost:3000/api"
+const API = `${APi}/api`
 function OrderForm(){
     const navigate = useNavigate();
     const { id } = useParams();

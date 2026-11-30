@@ -3,6 +3,7 @@ import { useNavigate} from "react-router-dom"
 import "leaflet/dist/leaflet.css";
 import { MapContainer, TileLayer, Marker } from "react-leaflet";
 import "../assets/css/Location.css";
+import API from "../api";
 
 function Location(){
     const navigate = useNavigate();
@@ -42,7 +43,7 @@ function Location(){
         setloading(true);
         setmessage("");
         try{
-          const response = await fetch("http://localhost:3000/api/location", {
+          const response = await fetch(`${API}/api/location`, {
            method : "POST",
            headers : {
             "Content-Type" : "application/json",
@@ -72,7 +73,7 @@ function Location(){
             setloading(true);
             setmessage("");
             try{
-               const response = await fetch("http://localhost:3000/api/location", {
+               const response = await fetch(`${API}/api/location`, {
                 method : "GET",
                 headers : {
                     Authorization : `Bearer ${token}`
@@ -102,7 +103,7 @@ function Location(){
         setloading(true);
         setmessage("");
         try{
-         const response = await fetch("http://localhost:3000/api/location", {
+         const response = await fetch(`${API}/api/location`, {
             method : "PUT", 
             headers : {
                 "Content-Type" : "application/json",
@@ -133,7 +134,7 @@ function Location(){
         setloading(true);
         setmessage("");
         try{
-           const response = await fetch("http://localhost:3000/api/delete-location", {
+           const response = await fetch(`${API}/api/delete-location`, {
             method : "DELETE",
             headers : {
                 Authorization : `Bearer ${token}`

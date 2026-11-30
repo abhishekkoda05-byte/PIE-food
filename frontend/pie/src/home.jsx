@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import Hero from "./hero"
 import "./assets/css/Home.css"
+import API from "./api";
 
 function Home() {
     const navigate = useNavigate();
@@ -17,7 +18,7 @@ function Home() {
             setmessage("");
 
             try {
-                const response = await fetch("http://localhost:3000/api/upload");
+                const response = await fetch(`${API}/api/upload`);
                 const data = await response.json();
 
                 if (!response.ok) {

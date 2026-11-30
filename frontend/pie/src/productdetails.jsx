@@ -4,8 +4,9 @@ import { useParams, useNavigate } from "react-router-dom";
 import "leaflet/dist/leaflet.css";
 import { MapContainer, TileLayer, Marker, Polyline } from "react-leaflet";
 import "./assets/css/ProductDetails.css";
+import APi from "./api";
 
-const API = "http://localhost:3000/api/upload";
+const API = `${APi}/api/upload`;
 
 function FetchFood() {
     const { id } = useParams();
@@ -71,7 +72,7 @@ console.log("FOOD OWNER:", data.data.owner);
         try {
      
 
-            const response = await fetch("http://localhost:3000/api/delivery", {
+            const response = await fetch(`${APi}/api/delivery`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
