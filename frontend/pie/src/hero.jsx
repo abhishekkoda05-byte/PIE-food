@@ -10,26 +10,83 @@ const heroImages = [
 ];
 
 function Hero() {
-    const [currentImage, setcurrentImage] = useState(0);
+    const [currentImage, setCurrentImage] = useState(0);
+    const [isPaused, setIsPaused] = useState(false);
 
     useEffect(() => {
+        if (isPaused) return undefined;
+
         const timer = setInterval(() => {
-            setcurrentImage((prev) => (prev + 1) % heroImages.length);
+            setCurrentImage((prev) => (prev + 1) % heroImages.length);
         }, 3000);
 
         return () => clearInterval(timer);
-    }, []);
+    }, [currentImage, isPaused]);
+
+    const goToImage = (index) => {
+        setCurrentImage((index + heroImages.length) % heroImages.length);
+    };
 
     return (
         <div
             className="hero hero-section"
-            style={{
-                backgroundImage: `url(${heroImages[currentImage]})`
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            onFocusCapture={() => setIsPaused(true)}
+            onBlurCapture={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) {
+                    setIsPaused(false);
+                }
             }}
+            role="group"
+            aria-roledescription="carousel"
+            aria-label="Featured food images"
         >
+            <div className="hero-slides" aria-hidden="true">
+                {heroImages.map((image, index) => (
+                    <div
+                        key={image}
+                        className={`hero-slide${index === currentImage ? " is-active" : ""}`}
+                        style={{ backgroundImage: `url(${image})` }}
+                    />
+                ))}
+            </div>
+
             <h1 className="hero-title">Homemade food, made with love ❤️</h1>
             <p className="hero-subtitle">Discover delicious home-cooked food near you.</p>
-           
+
+            <div className="hero-controls">
+                <button
+                    type="button"
+                    className="hero-nav hero-prev"
+                    aria-label="Previous image"
+                    onClick={() => goToImage(currentImage - 1)}
+                >
+                    <span aria-hidden="true">‹</span>
+                </button>
+
+                <div className="hero-dots" aria-label="Choose image">
+                    {heroImages.map((image, index) => (
+                        <button
+                            key={image}
+                            type="button"
+                            className={`hero-dot${index === currentImage ? " is-active" : ""}`}
+                            aria-label={`Show image ${index + 1} of ${heroImages.length}`}
+                            aria-current={index === currentImage ? "true" : undefined}
+                            onClick={() => goToImage(index)}
+                        />
+                    ))}
+                </div>
+
+                <button
+                    type="button"
+                    className="hero-nav hero-next"
+                    aria-label="Next image"
+                    onClick={() => goToImage(currentImage + 1)}
+                >
+                    <span aria-hidden="true">›</span>
+                </button>
+            </div>
         </div>
     );
 }

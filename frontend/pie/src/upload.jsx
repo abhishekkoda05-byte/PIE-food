@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import "./assets/css/Upload.css";
-import API from "./api";
+import AP from "./api";
 
 function Upload({currentUser}){
    console.log("Current User:", JSON.stringify(currentUser, null, 2));
@@ -15,7 +15,7 @@ function Upload({currentUser}){
     const [ food, setfood ] = useState([]);
     const [loading, setloading ] = useState(false);
     
-    const API = `${API}/api/upload`;
+    const API = `${AP}/api/upload`;
     const token = localStorage.getItem("pietoken");
 
     //fetch data
