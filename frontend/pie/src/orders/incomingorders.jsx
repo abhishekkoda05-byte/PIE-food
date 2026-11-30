@@ -130,10 +130,10 @@ return (
        )};
        {orders.map((item) => (
         <div className="incoming-order-card" key={item._id}>
-        <img className="incoming-food-image" src={item.food.images[0].imageUrl} alt={item.food.title} width="150"/>
-        <p className="incoming-food-title">{item.food.title}</p>
-         <p className="incoming-detail incoming-customer">Customer: {item.customer.name}</p>
-        <p className="incoming-detail incoming-email">Email: {item.customer.email}</p>
+        <img className="incoming-food-image" src={item.food?.images?.[0]?.imageUrl} alt={item.food?.title} width="150"/>
+        <p className="incoming-food-title">{item.food?.title}</p>
+         <p className="incoming-detail incoming-customer">Customer: {item.customer?.name}</p>
+        <p className="incoming-detail incoming-email">Email: {item.customer?.email}</p>
 
         <p className="incoming-detail incoming-quantity">Quantity: {item.quantity}</p>
         <p className="incoming-detail incoming-total">Total: ₹{item.totalPrice}</p>
