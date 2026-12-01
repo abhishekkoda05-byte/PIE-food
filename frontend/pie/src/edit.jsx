@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react"
 import { useParams, useNavigate } from "react-router-dom";
 import "./assets/css/Edit.css";
-import API from "./api";
+import APi from "./api";
 
 
 function Edit(){
@@ -17,7 +17,7 @@ function Edit(){
     const [loading, setloading ] = useState(false);
     const [ fetchloading, setfetchloading ] = useState(true);
 
-    const API = `${API}/api/upload`;
+    const API = `${APi}/api/upload`;
     const token = localStorage.getItem("pietoken");
     //fetch product details 
     async function fetchfood(){
